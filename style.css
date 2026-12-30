@@ -26,3 +26,4 @@ footer{text-align:center;padding:1rem 1rem calc(1rem + env(safe-area-inset-botto
 @media(prefers-reduced-motion:reduce){.art{animation:none}}
 .cert{border:6px double var(--sun);background:var(--card);border-radius:1rem;text-align:center;padding:1rem;margin-top:1rem}
 #age,#name{margin-bottom:.6rem}nav[hidden]{display:none}
+.card[data-i]{cursor:pointer}.me,.bot{border-radius:1rem;padding:.6rem 1rem;background:var(--card)}.me{border:2px solid var(--brand)}#msg{direction:inherit;margin-bottom:.5rem}
