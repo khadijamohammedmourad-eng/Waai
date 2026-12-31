@@ -29,7 +29,7 @@ views.help=()=>head("help")+`<p>${tx("للطلاب والمعلمين وأولي
 const gated=render;
 render=()=>{gated();const p=location.hash.slice(1);
  if(p==="help"){$("main").innerHTML=views.help();return}
- if($("nav").hidden){$("main").insertAdjacentHTML("beforeend",`<p><a class="btn" href="#help">🆘 ${tx("أحتاج مساعدة","I need help")}</a></p>`);return}
+ if($("nav").hidden)return;
  if(!["learn","risks","use","safety","charter"].includes(p))return;
  const cs=[...document.querySelectorAll("main .grid .card")];
  if(open&&open.p===p){const c=cs[open.i].cloneNode(true),n=norm(c.textContent),ar=CARDS[p]?CARDS[p][open.i].slice(1).map(x=>x[0]).join(" "):LISTS[p][open.i][0],d=T.find(x=>x[0].test(norm(ar)));
