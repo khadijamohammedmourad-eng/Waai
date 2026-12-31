@@ -33,7 +33,7 @@ render=()=>{gated();const p=location.hash.slice(1);
  if(!["learn","risks","use","safety","charter"].includes(p))return;
  const cs=[...document.querySelectorAll("main .grid .card")];
  if(open&&open.p===p){const c=cs[open.i].cloneNode(true),n=norm(c.textContent),ar=CARDS[p]?CARDS[p][open.i].slice(1).map(x=>x[0]).join(" "):LISTS[p][open.i][0],d=T.find(x=>x[0].test(norm(ar)));
-  $("main").innerHTML=`<button data-act="back">${tx("رجوع","Back")}</button><article class="card"><div class="art">${d[1]}</div>${c.innerHTML}<h3>📖 ${tx("الدرس","Lesson")}</h3><p>${d[2][L]}</p>${((window.MORE||[])[T.indexOf(d)]||[]).map(x=>`<p>${x[L]}</p>`).join("")}<h3>✅ ${tx("ماذا تفعل؟","What to do")}</h3><p>${d[3][L]}</p><h3>🤝 ${tx("كيف تساعد زميلك؟","How to help a classmate")}</h3><p>${PEER[L]}</p><a class="btn" href="#help">🆘 ${tx("طلب مساعدة","Get help")}</a></article>`;return}
+  $("main").innerHTML=`<button data-act="back">${tx("رجوع","Back")}</button><article class="card"><div class="art">${d[1]}</div>${c.innerHTML}<h3>📖 ${tx("الدرس","Lesson")}</h3><p>${d[2][L]}</p>${((window.MORE||[])[T.indexOf(d)]||[]).map(x=>`<p>${x[L]}</p>`).join("")}<h3>✅ ${tx("ماذا تفعل؟","What to do")}</h3><p>${d[3][L]}</p><h3>🤝 ${tx("كيف تساعد زميلك؟","How to help a classmate")}</h3><p>${PEER[L]}</p><button class="primary" data-act="finish">${window.lessonDone&&lessonDone()?tx("✔ أنهيت هذا الدرس","✔ Lesson finished"):tx("أنهيت +50 🪙","I finished +50 🪙")}</button></article>`;return}
  cs.forEach((c,i)=>{c.dataset.i=i;c.insertAdjacentHTML("beforeend",`<button>📖 ${tx("اقرأ الدرس","Read lesson")}</button>`)})};
 let msg="";
 document.addEventListener("input",e=>{if(e.target.id==="msg")msg=e.target.value});

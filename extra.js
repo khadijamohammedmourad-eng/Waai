@@ -60,11 +60,10 @@ const TIPS=`حاول حل السؤال قبل أن تسأل الأداة|Try bef
 أخبر أهلك إذا أزعجك شيء|Tell family if something upsets you
 عقلك أهم أداة فاستعمله كل يوم|Your mind is your best tool: use it daily`.split("\n").map(x=>x.split("|"));
 // المهام والكوينز
-const TASKS=[["lesson","اقرأ درسًا","Read a lesson"],["video","شاهد مقطعًا حتى آخره","Watch a video to the end"],["game","أكمل اللعبة","Finish the game"],["quiz","أكمل اختبارًا","Finish a quiz"],["pledge","التزم بالميثاق","Take the pledge"]];
+const TASKS=[["lesson","أنهِ درسًا","Finish a lesson"],["video","شاهد مقطعًا حتى آخره","Watch a video to the end"],["game","أكمل اللعبة","Finish the game"],["quiz","أكمل اختبارًا","Finish a quiz"],["pledge","التزم بالميثاق","Take the pledge"]];
 let C=store.get("waai-coins",{total:0,done:{}});
 const earn=(k,n)=>{if(!C.done[k]){C.done[k]=true;C.total+=n}};
 function track(){if(!user||!age)return;const p=location.hash.slice(1);
- if(open&&open.p===p)earn("lesson",0);
  if(p==="video"&&P.s===VIDEOS[P.v].s.length-1)earn("video",0);
  if(G.i===GAME.length)earn("game",0);
  if(store.get("waai-pledge",false))earn("pledge",0);
@@ -73,7 +72,7 @@ function track(){if(!user||!age)return;const p=location.hash.slice(1);
  store.set("waai-coins",C)}
 NAV.splice(NAV.length-1,0,["tips","نصائح","Tips"],["tasks","مهامي","My tasks"]);
 views.tips=()=>head("tips")+`<div class="grid">${TIPS.map((x,i)=>`<div class="card"><b>💡 ${i+1}</b><p>${x[L]}</p></div>`).join("")}</div>`;
-views.tasks=()=>head("tasks")+`<h1>🪙 ${C.total}</h1><p>${tx("أكمل كل المهام لتحصل على 50 كوينز، وكل اختبار بالدرجة النهائية يمنحك 25 (مرة لكل اختبار).","Finish all tasks for 50 coins. Each quiz with full marks gives 25 (once per quiz).")}</p>${TASKS.map(x=>`<div class="card"><p>${C.done[x[0]]?"✅":"⬜"} <a href="#${{lesson:"learn",pledge:"charter"}[x[0]]||x[0]}">${x[1+L]}</a></p></div>`).join("")}`;
+views.tasks=()=>head("tasks")+`<h1>🪙 ${C.total}</h1><p>${tx("كل درس تنهيه يمنحك 50 كوينز، وإكمال كل المهام 50، وكل اختبار بالدرجة النهائية يمنحك 25 (مرة لكل اختبار).","Each finished lesson gives 50 coins, all tasks give 50. Each quiz with full marks gives 25 (once per quiz).")}</p>${TASKS.map(x=>`<div class="card"><p>${C.done[x[0]]?"✅":"⬜"} <a href="#${{lesson:"learn",pledge:"charter"}[x[0]]||x[0]}">${x[1+L]}</a></p></div>`).join("")}`;
 const coin=document.createElement("a");coin.href="#tasks";coin.id="coins";$("header").insertBefore(coin,$("#lang"));
 const inner=render;render=()=>{track();inner();coin.textContent=`🪙 ${C.total}`};
 document.addEventListener("click",e=>{if(e.target.closest("button")?.dataset.act==="rename"){C={total:0,done:{}};store.set("waai-coins",C);store.set("waai-pledge",false);G={i:0,score:0,pick:null};P.s=0;chat=[];render()}});
