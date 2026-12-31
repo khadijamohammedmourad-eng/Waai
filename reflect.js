@@ -48,4 +48,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("button,[data-i]"
  if(a==="ppstart"){pi={s:+b.dataset.v,i:0,n:0};render()}
  if(a==="pp"&&pi){pi.n+=+b.dataset.v;if(++pi.i===5){PR[pi.s]=pi.n*20;store.set("waai-pp",PR);pi=null}render()}
  if(a==="rename"){PR={};store.set("waai-pp",PR);pi=null;ref=why=""}});
+// 🙈 إخفاء الدرس وقت السؤال
+const shownAll=render;
+render=()=>{shownAll();const a=$("main article"),q=a&&a.querySelector("#ref,[data-act=answer]");if(!q||!L1.ask)return;
+ const title=a.querySelector("h3");
+ [...a.children].forEach(el=>{el.hidden=!(el===title||el.matches(".art,textarea,[data-act=answer],[data-act=reflect],[role=status]")||/^(❓|✍️)/.test(el.textContent))});
+ a.insertAdjacentHTML("beforeend",` <button data-act="reread">${tx("أعد قراءة الدرس","Read the lesson again")}</button>`)};
+document.addEventListener("click",e=>{if(e.target.closest("button")?.dataset.act==="reread"){L1.ask=false;L1.t=Date.now();render()}});
 render();
