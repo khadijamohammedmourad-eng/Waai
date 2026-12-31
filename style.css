@@ -28,3 +28,4 @@ footer{text-align:center;padding:1rem 1rem calc(1rem + env(safe-area-inset-botto
 #age,#name{margin-bottom:.6rem}nav[hidden]{display:none}
 .card[data-i]{cursor:pointer}.me,.bot{border-radius:1rem;padding:.6rem 1rem;background:var(--card)}.me{border:2px solid var(--brand)}#msg{direction:inherit;margin-bottom:.5rem}
 #coins{font-weight:700;margin-inline-start:auto;margin-inline-end:.5rem}
+textarea{font:inherit;width:100%;border-radius:.6rem;border:2px solid var(--brand);background:var(--card);color:var(--ink);padding:.5rem;margin-bottom:.5rem}
