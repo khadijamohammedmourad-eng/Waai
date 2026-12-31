@@ -96,4 +96,5 @@ reply=q=>{const n=norm(q).trim();
  const c=CHAT.find(x=>x[0].test(n));
  if(R.some(r=>r[0].test(n)))return fixed(q);
  return c?c[1]:["أنا بتكلم في موضوعات المنصة بس: الأمان على النت، والذكاء الاصطناعي، والمذاكرة. ممكن توضح سؤالك؟ ولو في خطر اتصل بالأرقام اللي تحت.","I only discuss this platform’s topics: online safety, AI and studying. Can you rephrase? In danger, call the numbers below."]};
+NAV.push(...NAV.splice(NAV.findIndex(n=>n[0]==="qr"),1)); // رمز QR في الآخر
 render();
